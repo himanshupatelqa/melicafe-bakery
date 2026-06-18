@@ -1,0 +1,354 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Meli Cafe & Bakery — warm artisan bakery design system.
+ * All colors in oklch. Use semantic tokens; never hardcode.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-espresso: var(--espresso);
+  --color-cream: var(--cream);
+  --color-cinnamon: var(--cinnamon);
+  --color-caramel: var(--caramel);
+  --color-beige: var(--beige);
+  --color-darkroast: var(--darkroast);
+  --color-olive: var(--olive);
+  --color-terracotta: var(--terracotta);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Bakery palette */
+  --espresso: oklch(0.28 0.05 50);
+  --darkroast: oklch(0.18 0.04 45);
+  --cinnamon: oklch(0.55 0.13 50);
+  --caramel: oklch(0.72 0.13 65);
+  --cream: oklch(0.97 0.02 80);
+  --beige: oklch(0.92 0.03 75);
+  --olive: oklch(0.55 0.08 110);
+  --terracotta: oklch(0.58 0.15 35);
+
+  --background: oklch(0.97 0.015 80);
+  --foreground: oklch(0.22 0.04 50);
+  --card: oklch(0.99 0.01 80);
+  --card-foreground: oklch(0.22 0.04 50);
+  --popover: oklch(0.99 0.01 80);
+  --popover-foreground: oklch(0.22 0.04 50);
+
+  --primary: oklch(0.28 0.05 50);
+  --primary-foreground: oklch(0.97 0.02 80);
+  --secondary: oklch(0.92 0.03 75);
+  --secondary-foreground: oklch(0.28 0.05 50);
+  --muted: oklch(0.93 0.02 75);
+  --muted-foreground: oklch(0.45 0.04 55);
+  --accent: oklch(0.72 0.13 65);
+  --accent-foreground: oklch(0.18 0.04 45);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: oklch(0.97 0.02 80);
+  --border: oklch(0.88 0.025 75);
+  --input: oklch(0.88 0.025 75);
+  --ring: oklch(0.55 0.13 50);
+
+  /* Gradients & shadows */
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.32 0.06 50) 0%, oklch(0.18 0.04 45) 70%);
+  --gradient-warm: linear-gradient(135deg, oklch(0.72 0.13 65) 0%, oklch(0.58 0.15 35) 100%);
+  --gradient-cream: linear-gradient(180deg, oklch(0.97 0.015 80) 0%, oklch(0.92 0.03 75) 100%);
+  --gradient-crema: linear-gradient(135deg, oklch(0.85 0.09 75) 0%, oklch(0.55 0.13 50) 100%);
+
+  --shadow-soft: 0 4px 20px -8px oklch(0.28 0.05 50 / 0.15);
+  --shadow-card: 0 10px 40px -12px oklch(0.28 0.05 50 / 0.25);
+  --shadow-3d:
+    0 20px 60px -20px oklch(0.18 0.04 45 / 0.45), 0 8px 20px -8px oklch(0.18 0.04 45 / 0.3);
+  --shadow-glow: 0 0 60px -10px oklch(0.72 0.13 65 / 0.5);
+  --shadow-cta: 0 12px 30px -10px oklch(0.58 0.15 35 / 0.55);
+}
+
+.dark {
+  --background: oklch(0.18 0.04 45);
+  --foreground: oklch(0.97 0.02 80);
+  --card: oklch(0.22 0.04 50);
+  --card-foreground: oklch(0.97 0.02 80);
+  --popover: oklch(0.22 0.04 50);
+  --popover-foreground: oklch(0.97 0.02 80);
+  --primary: oklch(0.72 0.13 65);
+  --primary-foreground: oklch(0.18 0.04 45);
+  --secondary: oklch(0.28 0.05 50);
+  --secondary-foreground: oklch(0.97 0.02 80);
+  --muted: oklch(0.28 0.05 50);
+  --muted-foreground: oklch(0.75 0.03 75);
+  --accent: oklch(0.72 0.13 65);
+  --accent-foreground: oklch(0.18 0.04 45);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.72 0.13 65);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+  .bg-gradient-cream {
+    background: var(--gradient-cream);
+  }
+  .bg-gradient-crema {
+    background: var(--gradient-crema);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-3d {
+    box-shadow: var(--shadow-3d);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-cta {
+    box-shadow: var(--shadow-cta);
+  }
+
+  /* 3D floating animation for beans/pastries */
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-18px) rotate(8deg);
+    }
+  }
+  @keyframes float-medium {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(-6deg);
+    }
+  }
+  @keyframes steam {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-80px) scale(1.6);
+    }
+  }
+  @keyframes shine {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(200%);
+    }
+  }
+  .animate-float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+  }
+  .animate-float-medium {
+    animation: float-medium 4.5s ease-in-out infinite;
+  }
+  .animate-steam {
+    animation: steam 4s ease-out infinite;
+  }
+  
+  @keyframes steam-rise {
+    0% {
+      stroke-dashoffset: 200;
+      opacity: 0;
+      transform: translateY(10px) scaleX(0.8);
+    }
+    15% {
+      opacity: 0.6;
+    }
+    85% {
+      opacity: 0.6;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+      transform: translateY(-30px) scaleX(1.3);
+    }
+  }
+  .animate-steam-1 {
+    stroke-dasharray: 200;
+    animation: steam-rise 5s ease-in-out infinite;
+  }
+  .animate-steam-2 {
+    stroke-dasharray: 200;
+    animation: steam-rise 4s ease-in-out infinite;
+    animation-delay: 1.5s;
+  }
+  .animate-steam-3 {
+    stroke-dasharray: 200;
+    animation: steam-rise 6s ease-in-out infinite;
+    animation-delay: 3s;
+  }
+
+  @keyframes flow-liquid {
+    0% {
+      transform: translateY(-100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+  .animate-flow-liquid {
+    animation: flow-liquid 1.5s linear infinite;
+  }
+
+  .card-3d {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.5s;
+    transform-style: preserve-3d;
+  }
+  .card-3d:hover {
+    transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+    box-shadow: var(--shadow-3d);
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.25), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+  .btn-shine:hover::after {
+    transform: translateX(100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* 3D Scroll Reveal Animation Classes */
+  .reveal-3d {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(10deg) translateY(40px) scale(0.96);
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+    will-change: transform, opacity;
+  }
+  .reveal-3d.active {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+
+  /* 3D Floating Background Items Keyframes */
+  @keyframes float-3d-slow {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg);
+    }
+    33% {
+      transform: translate3d(8px, -20px, 30px) rotate(4deg) rotateX(5deg) rotateY(-5deg);
+    }
+    66% {
+      transform: translate3d(-10px, 15px, -20px) rotate(-6deg) rotateX(-5deg) rotateY(5deg);
+    }
+  }
+
+  @keyframes float-3d-medium {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg);
+    }
+    50% {
+      transform: translate3d(-15px, -25px, 40px) rotate(8deg) rotateX(8deg) rotateY(8deg);
+    }
+  }
+
+  .animate-float-3d-slow {
+    animation: float-3d-slow 9s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  .animate-float-3d-medium {
+    animation: float-3d-medium 6.5s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+}
+
